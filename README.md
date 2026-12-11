@@ -1,16 +1,39 @@
-# React + Vite
+# Asian Barometer Survey Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive explorer for public opinion on democracy, governance and society across East and Southeast Asia, built on the [Asian Barometer Survey](https://www.asianbarometer.org/) (ABS).
 
-Currently, two official plugins are available:
+**Live:** <https://abs-explorer-sigma.vercel.app> · **Part of:** [marcowidodo.com](https://marcowidodo.com/#projects)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What you can do
 
-## React Compiler
+- **Single wave:** response distributions for any question, by country, in one survey wave.
+- **Time series:** harmonized questions tracked across waves.
+- **Map:** country-level results on a map.
+- **Correlations:** how answers to two questions move together within each country.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## How it works
 
-## Expanding the ESLint configuration
+A static React app (React 19, Vite, D3, Recharts). All estimates are precomputed from the ABS microdata and shipped as JSON in `public/data/` (per-wave distributions, correlations and metadata, plus a harmonized time series). The browser only loads the files a view needs. No survey microdata is included in this repository.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Path | Contents |
+| --- | --- |
+| `src/views/` | The four explorer views and the landing page |
+| `src/components/` | Layout and shared chart components |
+| `public/data/` | Precomputed estimates (generated; do not edit by hand) |
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+`.npmrc` sets `legacy-peer-deps` because `react-simple-maps` has not declared support for React 19.
+
+## Versions
+
+`main` is the version that is live (Waves 1–5). The `v2` branch is a rebuild covering Waves 1–6 with an R pipeline that computes every published number and an independent verification script; it will replace `main` when it is released.
+
+## Data and license
+
+Survey data © the Asian Barometer Survey; cite ABS when using results from this tool and see its data-release terms before reusing the estimates. The code is released under the [MIT License](LICENSE).
